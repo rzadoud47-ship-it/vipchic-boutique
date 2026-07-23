@@ -1,0 +1,84 @@
+// VIP Chic - Luxury Handbag E-Commerce Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  icon        String?
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String
+  price       Int
+  oldPrice    Int?
+  currency    String    @default("DZD")
+  images      String    // JSON array of image URLs
+  colors      String    // JSON array of color options
+  category    String
+  badge       String?   // "promotion" | "new" | "premium" | "bestseller"
+  inStock     Boolean   @default(true)
+  stockQty    Int       @default(10)
+  rating      Float     @default(5.0)
+  reviewCount Int       @default(0)
+  isBestSeller Boolean  @default(false)
+  featured    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([category])
+  @@index([badge])
+  @@index([isBestSeller])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  orderNumber   String   @unique
+  fullName      String
+  phone         String
+  wilaya        String
+  address       String
+  productId     String
+  productName   String
+  color         String
+  quantity      Int
+  deliveryMode  String   // "bureau" | "domicile"
+  unitPrice     Int
+  deliveryFee   Int      @default(0)
+  totalPrice    Int
+  status        String   @default("pending") // pending, confirmed, shipped, delivered, cancelled
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  @@index([status])
+  @@index([wilaya])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  firstName String
+  avatar    String?
+  rating    Int
+  comment   String
+  productId String?
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
