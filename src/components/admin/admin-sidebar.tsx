@@ -12,6 +12,8 @@ import {
   Settings,
   LogOut,
   Sparkles,
+  Store,
+  ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +91,16 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-gray-100 p-3">
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-600 transition-all hover:bg-red-50 hover:text-red-600"
+          target="_blank"
+          className="group flex items-center gap-3 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-700 transition-all hover:bg-emerald-100"
+        >
+          <Store className="h-[18px] w-[18px] text-emerald-600" />
+          Voir la boutique
+          <ExternalLink className="ml-auto h-3.5 w-3.5 text-emerald-500 opacity-0 transition-opacity group-hover:opacity-100" />
+        </Link>
+        <Link
+          href="/"
+          className="group mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-600 transition-all hover:bg-red-50 hover:text-red-600"
         >
           <LogOut className="h-[18px] w-[18px] text-gray-400 group-hover:text-red-500" />
           Déconnexion
