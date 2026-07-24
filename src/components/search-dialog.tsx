@@ -149,7 +149,7 @@ export function SearchDialog() {
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        {p.colors.join(" · ")}
+                        {p.colors.map((c) => c.name).join(" · ")}
                       </p>
                     </div>
                     <span className="font-serif text-sm font-bold text-gold">

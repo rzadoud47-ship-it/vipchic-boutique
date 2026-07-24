@@ -101,7 +101,7 @@ export function ProductsSection() {
   const filtered = useMemo(() => {
     return products.filter((p) => {
       if (badgeFilter && p.badge !== badgeFilter) return false;
-      if (color !== "all" && !p.colors.includes(color)) return false;
+      if (color !== "all" && !p.colors.some((c) => c.name === color)) return false;
       if (p.price < priceRange[0] || p.price > priceRange[1]) return false;
       return true;
     });

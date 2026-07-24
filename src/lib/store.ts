@@ -123,7 +123,8 @@ export interface ViewProduct {
   price: number;
   oldPrice?: number | null;
   images: string[];
-  colors: string[];
+  colors: { name: string; code: string; image?: string }[];
+  sizes: string[];
   category: string;
   badge?: string | null;
   inStock: boolean;

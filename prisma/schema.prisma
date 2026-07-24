@@ -19,29 +19,35 @@ model Category {
 }
 
 model Product {
-  id          String    @id @default(cuid())
-  name        String
-  slug        String    @unique
-  description String
-  price       Int
-  oldPrice    Int?
-  currency    String    @default("DZD")
-  images      String    // JSON array of image URLs
-  colors      String    // JSON array of color options
-  category    String
-  badge       String?   // "promotion" | "new" | "premium" | "bestseller"
-  inStock     Boolean   @default(true)
-  stockQty    Int       @default(10)
-  rating      Float     @default(5.0)
-  reviewCount Int       @default(0)
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  description  String
+  price        Int
+  oldPrice     Int?
+  currency     String   @default("DZD")
+  sku          String?
+  images       String   // JSON array of image URLs (first = main)
+  colors       String   // JSON array of {name, code, image?}
+  sizes        String   @default("[]") // JSON array of size strings
+  category     String
+  badge        String?  // "promotion" | "new" | "premium" | "bestseller"
+  inStock      Boolean  @default(true)
+  stockQty     Int      @default(10)
+  rating       Float    @default(5.0)
+  reviewCount  Int      @default(0)
   isBestSeller Boolean  @default(false)
-  featured    Boolean   @default(false)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  isPromotion  Boolean  @default(false)
+  isNew        Boolean  @default(false)
+  pinned       Boolean  @default(false)
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([category])
   @@index([badge])
   @@index([isBestSeller])
+  @@index([pinned])
 }
 
 model Order {
@@ -54,6 +60,7 @@ model Order {
   productId     String
   productName   String
   color         String
+  size          String?
   quantity      Int
   deliveryMode  String   // "bureau" | "domicile"
   unitPrice     Int
@@ -62,9 +69,20 @@ model Order {
   status        String   @default("pending") // pending, confirmed, shipped, delivered, cancelled
   notes         String?
   createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@index([status])
   @@index([wilaya])
+  @@index([createdAt])
+}
+
+model DeliveryFee {
+  id        String   @id @default(cuid())
+  wilaya    String   @unique
+  code      Int      // wilaya code 1-58
+  domicile  Int      @default(600)
+  bureau    Int      @default(400)
+  updatedAt DateTime @updatedAt
 }
 
 model Review {

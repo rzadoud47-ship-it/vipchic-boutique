@@ -93,7 +93,7 @@ export function ProductCard({ product, onView }: ProductCardProps) {
                 price: product.price,
                 oldPrice: product.oldPrice,
                 image: product.images[0],
-                color: product.colors[0],
+                color: product.colors[0]?.name || "",
               })
             }
             className="btn-shine gap-1.5 rounded-full bg-gold-gradient text-xs font-semibold text-black hover:opacity-90"
@@ -133,10 +133,14 @@ export function ProductCard({ product, onView }: ProductCardProps) {
         <div className="mt-2 flex items-center gap-1.5">
           {product.colors.slice(0, 4).map((c) => (
             <span
-              key={c}
-              className="rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground"
+              key={c.name}
+              className="flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground"
             >
-              {c}
+              <span
+                className="h-2 w-2 rounded-full border border-black/10"
+                style={{ backgroundColor: c.code }}
+              />
+              {c.name}
             </span>
           ))}
         </div>

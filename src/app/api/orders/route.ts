@@ -4,8 +4,28 @@ import { getDeliveryFee } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
+// Load delivery fees into cache on first request
+let cacheLoaded = false;
+async function ensureDeliveryFeeCache() {
+  if (cacheLoaded) return;
+  try {
+    const fees = await db.deliveryFee.findMany();
+    const map: Record<string, { bureau: number; domicile: number }> = {};
+    for (const f of fees) {
+      map[f.wilaya] = { bureau: f.bureau, domicile: f.domicile };
+    }
+    const { setDeliveryFeeCache } = await import("@/lib/constants");
+    setDeliveryFeeCache(map);
+    cacheLoaded = true;
+  } catch (e) {
+    console.error("Failed to load delivery fee cache:", e);
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
+    await ensureDeliveryFeeCache();
+
     const body = await req.json();
     const {
       fullName,
@@ -15,6 +35,7 @@ export async function POST(req: NextRequest) {
       productId,
       productName,
       color,
+      size,
       quantity,
       deliveryMode,
       unitPrice,
@@ -57,6 +78,7 @@ export async function POST(req: NextRequest) {
         productId,
         productName,
         color,
+        size: size || null,
         quantity: qty,
         deliveryMode: mode,
         unitPrice: Number(unitPrice),

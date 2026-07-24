@@ -1,4 +1,4 @@
-// Liste des 58 wilayas d'Algérie
+// Liste des 58 wilayas d'Algérie avec codes
 export const WILAYAS = [
   "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra",
   "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret",
@@ -12,6 +12,11 @@ export const WILAYAS = [
   "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa",
 ];
 
+// Wilayas avec code numérique (1-58)
+export const WILAYAS_WITH_CODES: { code: number; name: string }[] = WILAYAS.map(
+  (name, i) => ({ code: i + 1, name })
+);
+
 export const WILAYA_DELIVERY_FEES: Record<string, { bureau: number; domicile: number }> = {
   default: { bureau: 400, domicile: 600 },
   // Zones plus proches d'Alger — frais réduits
@@ -21,7 +26,17 @@ export const WILAYA_DELIVERY_FEES: Record<string, { bureau: number; domicile: nu
   Tipaza: { bureau: 350, domicile: 500 },
 };
 
+// Cache en mémoire pour les frais de livraison (chargé depuis la DB)
+let deliveryFeeCache: Record<string, { bureau: number; domicile: number }> | null = null;
+
+export function setDeliveryFeeCache(data: Record<string, { bureau: number; domicile: number }>) {
+  deliveryFeeCache = { ...WILAYA_DELIVERY_FEES, ...data };
+}
+
 export function getDeliveryFee(wilaya: string, mode: "bureau" | "domicile"): number {
+  if (deliveryFeeCache && deliveryFeeCache[wilaya]) {
+    return deliveryFeeCache[wilaya][mode];
+  }
   const entry = WILAYA_DELIVERY_FEES[wilaya] ?? WILAYA_DELIVERY_FEES.default;
   return entry[mode];
 }

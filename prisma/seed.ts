@@ -1,7 +1,8 @@
 import { db } from "../src/lib/db";
+import { WILAYAS } from "../src/lib/constants";
 
 const categories = [
-  { name: "Sacs à main", slug: "sacs-a-main", description: "Sacs à main élégants et raffinés", icon: "Handbag" },
+  { name: "Sacs à main", slug: "sacs-a-main", description: "Sacs à main élégants et raffinés", icon: "ShoppingBag" },
   { name: "Sacs bandoulière", slug: "sacs-bandouliere", description: "Sacs bandoulière pratiques et chic", icon: "Briefcase" },
   { name: "Sacs de soirée", slug: "sacs-de-soiree", description: "Sacs de soirée pour vos sorties", icon: "Sparkles" },
   { name: "Sacs de voyage", slug: "sacs-de-voyage", description: "Sacs de voyage luxueux", icon: "Luggage" },
@@ -18,12 +19,20 @@ const products = [
       "Le sac Augusta incarne l'élégance intemporelle. Confectionné en cuir quilté noir avec une chaîne dorée raffinée, il sublime toutes vos tenues. Un incontournable de la maroquinerie de luxe.",
     price: 12500,
     oldPrice: 16500,
+    sku: "VIP-AUG-001",
     images: JSON.stringify(["/images/product-1.jpg", "/images/product-6.jpg", "/images/product-3.jpg"]),
-    colors: JSON.stringify(["Noir", "Beige", "Bordeaux"]),
+    colors: JSON.stringify([
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Beige", code: "#D2B48C" },
+      { name: "Bordeaux", code: "#5C1A1B" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-a-main",
     badge: "promotion",
     isBestSeller: true,
+    isPromotion: true,
     featured: true,
+    pinned: true,
     rating: 4.9,
     reviewCount: 128,
     stockQty: 8,
@@ -34,12 +43,19 @@ const products = [
     description:
       "Le sac Bellini séduit par son design minimaliste et son cuir beige d'exception. Spacieux et raffiné, il accompagne vos journées avec une élégance discrète et sophistiquée.",
     price: 14200,
+    sku: "VIP-BEL-002",
     images: JSON.stringify(["/images/product-2.jpg", "/images/product-8.jpg"]),
-    colors: JSON.stringify(["Beige", "Noir", "Blanc"]),
+    colors: JSON.stringify([
+      { name: "Beige", code: "#D2B48C" },
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Blanc", code: "#F8F8F2" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-a-main",
     badge: "premium",
     isBestSeller: true,
     featured: true,
+    pinned: true,
     rating: 5.0,
     reviewCount: 94,
     stockQty: 5,
@@ -51,11 +67,16 @@ const products = [
       "La pochette Onyx est l'accessoire parfait pour vos soirées. Son design épuré noir orné d'un fermoir doré ajoute une touche de glamour à chacune de vos sorties.",
     price: 8900,
     oldPrice: 11500,
+    sku: "VIP-ONY-003",
     images: JSON.stringify(["/images/product-3.jpg"]),
-    colors: JSON.stringify(["Noir", "Or"]),
+    colors: JSON.stringify([
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Or", code: "#D4AF37" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-de-soiree",
     badge: "promotion",
-    isBestSeller: false,
+    isPromotion: true,
     featured: true,
     rating: 4.8,
     reviewCount: 67,
@@ -68,11 +89,16 @@ const products = [
       "Le sac de voyage Capri allie fonctionnalité et luxe. En cuir brun pleine fleur, il offre un espace généreux pour vos escapades avec un style résolument premium.",
     price: 18900,
     oldPrice: 22500,
+    sku: "VIP-CAP-004",
     images: JSON.stringify(["/images/product-4.jpg"]),
-    colors: JSON.stringify(["Brun", "Noir"]),
+    colors: JSON.stringify([
+      { name: "Brun", code: "#6B4423" },
+      { name: "Noir", code: "#0a0a0a" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-de-voyage",
     badge: "promotion",
-    isBestSeller: false,
+    isPromotion: true,
     featured: true,
     rating: 4.9,
     reviewCount: 41,
@@ -84,11 +110,18 @@ const products = [
     description:
       "Le sac Roma rouge passion en cuir grainé avec hardware doré. Compact et élégant, il se porte en bandoulière pour un look chic au quotidien.",
     price: 9800,
+    sku: "VIP-ROM-005",
     images: JSON.stringify(["/images/product-5.jpg"]),
-    colors: JSON.stringify(["Rouge", "Noir", "Beige"]),
+    colors: JSON.stringify([
+      { name: "Rouge", code: "#B91C1C" },
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Beige", code: "#D2B48C" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-bandouliere",
     badge: "new",
     isBestSeller: true,
+    isNew: true,
     featured: true,
     rating: 4.7,
     reviewCount: 53,
@@ -100,11 +133,17 @@ const products = [
     description:
       "Le mini sac Perla en cuir quilté blanc avec chaîne dorée. Une pièce délicate et raffinée qui apporte une touche de luminosité à toutes vos tenues.",
     price: 11200,
+    sku: "VIP-PER-006",
     images: JSON.stringify(["/images/product-6.jpg", "/images/product-1.jpg"]),
-    colors: JSON.stringify(["Blanc", "Noir", "Beige"]),
+    colors: JSON.stringify([
+      { name: "Blanc", code: "#F8F8F2" },
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Beige", code: "#D2B48C" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-a-main",
     badge: "new",
-    isBestSeller: false,
+    isNew: true,
     featured: true,
     rating: 4.8,
     reviewCount: 36,
@@ -117,11 +156,18 @@ const products = [
       "Le portefeuille Classic en cuir noir premium. Élégant et fonctionnel avec ses multiples compartiments, il range vos cartes et billets avec raffinement.",
     price: 4500,
     oldPrice: 6200,
+    sku: "VIP-WAL-007",
     images: JSON.stringify(["/images/product-7.jpg"]),
-    colors: JSON.stringify(["Noir", "Beige", "Bordeaux"]),
+    colors: JSON.stringify([
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Beige", code: "#D2B48C" },
+      { name: "Bordeaux", code: "#5C1A1B" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "portefeuilles",
     badge: "promotion",
     isBestSeller: true,
+    isPromotion: true,
     featured: false,
     rating: 4.9,
     reviewCount: 112,
@@ -133,12 +179,18 @@ const products = [
     description:
       "Le sac Stella nude rosé structuré avec détails dorés. Une pièce sophistiquée qui apporte douceur et élégance à votre garde-robe. La couleur nude, intemporelle et féminine.",
     price: 13500,
+    sku: "VIP-STE-008",
     images: JSON.stringify(["/images/product-8.jpg", "/images/product-2.jpg"]),
-    colors: JSON.stringify(["Nude", "Noir", "Beige"]),
+    colors: JSON.stringify([
+      { name: "Nude", code: "#E8C9B0" },
+      { name: "Noir", code: "#0a0a0a" },
+      { name: "Beige", code: "#D2B48C" },
+    ]),
+    sizes: JSON.stringify(["Unique"]),
     category: "sacs-a-main",
     badge: "premium",
-    isBestSeller: false,
     featured: true,
+    pinned: true,
     rating: 5.0,
     reviewCount: 78,
     stockQty: 6,
@@ -178,6 +230,53 @@ const reviews = [
   },
 ];
 
+// Generate sample orders for dashboard charts
+function generateSampleOrders() {
+  const orders = [];
+  const statuses = ["pending", "confirmed", "shipped", "delivered", "delivered", "delivered"];
+  const names = ["Amina Benali", "Yasmine Cherif", "Lina Haddad", "Sara Mansouri", "Nour Belkacem", "Khadija Toumi", "Fatima Zahra", "Rania Saidi", "Meriem Brahimi", "Imene Kaci"];
+  const wilayas = ["Alger", "Oran", "Constantine", "Blida", "Sétif", "Annaba", "Tizi Ouzou", "Béjaïa", "Tlemcen", "Batna"];
+  const productNames = products.map((p) => p.name);
+  const productPrices = products.map((p) => p.price);
+  const colors = ["Noir", "Beige", "Rouge", "Blanc", "Nude"];
+
+  const now = new Date();
+  // Generate ~60 orders over the last 60 days
+  for (let i = 0; i < 60; i++) {
+    const daysAgo = Math.floor(Math.random() * 60);
+    const date = new Date(now);
+    date.setDate(date.getDate() - daysAgo);
+    date.setHours(Math.floor(Math.random() * 24), Math.floor(Math.random() * 60));
+
+    const pIdx = Math.floor(Math.random() * products.length);
+    const wilaya = wilayas[Math.floor(Math.random() * wilayas.length)];
+    const mode = Math.random() > 0.4 ? "domicile" : "bureau";
+    const fee = mode === "domicile" ? 600 : 400;
+    const qty = Math.floor(Math.random() * 3) + 1;
+
+    orders.push({
+      orderNumber: `VIP-${date.getTime().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`,
+      fullName: names[Math.floor(Math.random() * names.length)],
+      phone: `0555${Math.floor(100000 + Math.random() * 900000)}`,
+      wilaya,
+      address: `${Math.floor(Math.random() * 100) + 1} Rue des Jardins, ${wilaya}`,
+      productId: `seed-${pIdx}`,
+      productName: productNames[pIdx],
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: "Unique",
+      quantity: qty,
+      deliveryMode: mode,
+      unitPrice: productPrices[pIdx],
+      deliveryFee: fee,
+      totalPrice: productPrices[pIdx] * qty + fee,
+      status: statuses[Math.floor(Math.random() * statuses.length)],
+      notes: null,
+      createdAt: date,
+    });
+  }
+  return orders;
+}
+
 async function main() {
   console.log("🌱 Seeding database...");
 
@@ -187,6 +286,7 @@ async function main() {
   await db.category.deleteMany();
   await db.review.deleteMany();
   await db.subscriber.deleteMany();
+  await db.deliveryFee.deleteMany();
 
   // Categories
   for (const c of categories) {
@@ -201,7 +301,6 @@ async function main() {
   console.log(`✅ ${products.length} products created`);
 
   // Reviews
-  const avatarIdx = 0;
   for (let i = 0; i < reviews.length; i++) {
     await db.review.create({
       data: {
@@ -211,6 +310,28 @@ async function main() {
     });
   }
   console.log(`✅ ${reviews.length} reviews created`);
+
+  // Delivery fees for all 58 wilayas
+  for (let i = 0; i < WILAYAS.length; i++) {
+    const name = WILAYAS[i];
+    const code = i + 1;
+    // Base fees with some variation by zone
+    let domicile = 600;
+    let bureau = 400;
+    if (["Alger"].includes(name)) { domicile = 400; bureau = 300; }
+    else if (["Blida", "Boumerdès", "Tipaza"].includes(name)) { domicile = 500; bureau = 350; }
+    else if (["Oran", "Constantine", "Annaba", "Sétif"].includes(name)) { domicile = 700; bureau = 450; }
+    else if (code > 48) { domicile = 900; bureau = 600; } // Sud lointain
+    await db.deliveryFee.create({ data: { wilaya: name, code, domicile, bureau } });
+  }
+  console.log(`✅ ${WILAYAS.length} delivery fees created`);
+
+  // Sample orders
+  const sampleOrders = generateSampleOrders();
+  for (const o of sampleOrders) {
+    await db.order.create({ data: o });
+  }
+  console.log(`✅ ${sampleOrders.length} sample orders created`);
 
   console.log("🎉 Seeding complete!");
 }

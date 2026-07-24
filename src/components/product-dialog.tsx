@@ -48,7 +48,7 @@ function ProductDetail({ product }: { product: ViewProduct }) {
   const isFav = useFavorites((s) => s.ids.includes(product.id));
 
   const [activeImg, setActiveImg] = useState(0);
-  const [color, setColor] = useState<string>(product.colors[0] || "");
+  const [color, setColor] = useState<string>(product.colors[0]?.name || "");
   const [qty, setQty] = useState(1);
 
   const badge = product.badge
@@ -175,16 +175,20 @@ function ProductDetail({ product }: { product: ViewProduct }) {
           <div className="flex flex-wrap gap-2">
             {product.colors.map((c) => (
               <button
-                key={c}
-                onClick={() => setColor(c)}
+                key={c.name}
+                onClick={() => setColor(c.name)}
                 className={cn(
-                  "rounded-full border px-4 py-1.5 text-xs font-medium transition-all",
-                  c === color
+                  "flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium transition-all",
+                  c.name === color
                     ? "border-gold bg-gold/10 text-gold"
                     : "border-border text-muted-foreground hover:border-gold/50"
                 )}
               >
-                {c}
+                <span
+                  className="h-3 w-3 rounded-full border border-black/10"
+                  style={{ backgroundColor: c.code }}
+                />
+                {c.name}
               </button>
             ))}
           </div>

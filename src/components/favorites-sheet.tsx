@@ -156,7 +156,7 @@ export function FavoritesSheet() {
                               price: p.price,
                               oldPrice: p.oldPrice,
                               image: p.images[0],
-                              color: p.colors[0],
+                              color: p.colors[0]?.name || "",
                             });
                           }}
                           className="h-8 gap-1.5 rounded-full bg-black text-xs hover:bg-black/90"
