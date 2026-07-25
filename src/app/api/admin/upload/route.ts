@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { supabase } from "@/lib/supabase"
+import { supabaseAdmin } from "@/lib/supabase"
 import { randomUUID } from "crypto"
 
 export const dynamic = "force-dynamic"
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const filename = `${randomUUID()}.${ext}`
     const bytes = await file.arrayBuffer()
 
-    const { data, error } = await supabase.storage
+    const { data, error } = await supabaseAdmin.storage
       .from("product-images")
       .upload(filename, Buffer.from(bytes), {
         contentType: file.type,
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Erreur lors de l'upload" }, { status: 500 })
     }
 
-    const { data: urlData } = supabase.storage
+    const { data: urlData } = supabaseAdmin.storage
       .from("product-images")
       .getPublicUrl(data.path)
 
